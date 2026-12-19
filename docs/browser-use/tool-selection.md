@@ -75,3 +75,22 @@
 3. **人工接管边界**：遇到登录凭据、二次验证、付款确认或人机验证（CAPTCHA）时交由人工完成，不要尝试绕过或硬猜凭据。
 4. **生命周期收尾**：任务完成后交付结果并关闭本任务新建的临时页面；仅在用户明确要求保留或正在等待人工操作时保留页面。
 5. **经验沉淀卫生**：不要在规则文件或笔记里保存 Cookie、Token、动态页面元素 `ref` 或过期授权。
+
+## 五、附录：`ego-browser` 无痕窗口操作要点（macOS）
+
+- 先调用 `listTaskSpaces()` 检查，优先复用本会话已有的无痕 Space；不能仅凭标题、`user` 或 `agentDelegatedToUser` 判定空闲，无法确认时新开，不征用其他会话的 Space。
+- macOS 开启新无痕窗口：激活 `ego lite` 后按 `Cmd+Shift+N`，或通过菜单栏 AppleScript 打开：
+
+  ```bash
+  osascript <<'APPLESCRIPT'
+  tell application "ego lite" to activate
+  tell application "System Events" to tell process "ego lite"
+    click menu item "打开新的无痕式窗口" of menu 1 of menu bar item "文件" of menu bar 1
+  end tell
+  APPLESCRIPT
+  ```
+
+  若本会话的 Agent 锁导致菜单未生效，可先 `handOff()` 自己的 Space 再开，不解锁其他会话。
+- 开窗后核对并记录新 Space ID（不要盲取列表最后一项）：用 `claimTaskSpace(id)` 接管，通过 `task.tabs()` 定位标签，对未标记标签先 `task.adopt(tab.page)` 再操作；恢复此前 `handOff()` 的 Space 用 `takeOverTaskSpace(id)`。
+- 任务完成后先保存产物，再 `task.finish({ keep: [] })` 关闭本任务窗口。原生初始标签可能标为 `openedBy: "unknown"` 受保护；确认属于本任务且无用户新增内容时，先 `page.close()` 再 `finish()`，并核对关闭回执。等待登录或验证码时使用 `handOff()`（等待不算完成）。
+- 同一 profile 的多个无痕窗口可能共享会话：新开不保证全新登录态，关闭单个窗口不保证清空会话；不要通过关闭他人窗口或清除全局 Cookie 来清理状态。
