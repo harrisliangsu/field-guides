@@ -60,7 +60,6 @@ git clone https://github.com/harrisliangsu/field-guides.git
 - 若选用 `ego-browser`：每个会话使用独立 Space，按 ID 确认归属，不操作他人或其他会话的 Space；本会话 Space 的创建、使用、恢复、清理和故障重建按常规执行，重建后记录新 ID。
 - 网页业务按当次授权执行，浏览器或系统权限提示按其机制处理。
 - 交互和视觉验收期间保持页面可用。完成后默认交付文件或链接，关闭本任务可关闭的页面；仅用户明确要求打开或保留时留页，等待登录或人工接管不算完成。
-- 使用无痕模式时优先复用本会话的无痕 Space，否则自行开窗；归属不明就新开，不能仅凭标题、`user` 或 `agentDelegatedToUser` 判定空闲。不得为清理任务而清除全局 Cookie。若选用 `ego-browser`，macOS 无痕窗口操作细则见 [ego 无痕窗口](./ego-incognito.md)。
 
 ## 业务问题取证
 
