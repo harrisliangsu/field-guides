@@ -20,6 +20,8 @@ field-guides/
 └── docs/
     ├── agents/
     │   └── global-agents-md.md                # 通用 AI 编程 Agent 全局约定模板（AGENTS.md）
+    ├── browser-use/
+    │   └── tool-selection.md                  # Browser Use 工具选型指南
     └── gemini/
         └── mainland-china-and-macos-guide.md  # 中国大陆使用 Gemini 完整指南（含 macOS App 两大问题）
 ```
@@ -29,6 +31,7 @@ field-guides/
 | 分类 | 主题 | 文档 | 状态 | 说明 |
 | --- | --- | --- | --- | --- |
 | AI 工具与客户端 | Agent 全局规范 | [通用 AI 编程 Agent 全局约定模板（`AGENTS.md`）](./docs/agents/global-agents-md.md) | 已发布 | 适用于 Codex / Claude Code / Gemini / Antigravity 的通用协作、取证、验证与量化规范 |
+| AI 工具与客户端 | Browser Use | [Browser Use 工具选型指南](./docs/browser-use/tool-selection.md) | 已发布 | 对比 `ego-browser`、`playwright-mcp`、`chrome-devtools-mcp`、`browser-use` 及原生 GUI 自动化的场景选型与实践 |
 | AI 工具与客户端 | Gemini | [中国大陆使用 Gemini 完整指南（含 macOS App 两大问题）](./docs/gemini/mainland-china-and-macos-guide.md) | 已发布 | 账号/地区/语言/分流设置、免 TUN 修复 `Gemini can’t respond`、恢复 `Agent` / `Task` 菜单 |
 | 网络与代理 | — | 待补充 | 规划中 | 代理分流、DNS、多 VPN 共存排障等 |
 | macOS 与系统环境 | — | 待补充 | 规划中 | 桌面环境、启动项、权限与调试工具等 |
